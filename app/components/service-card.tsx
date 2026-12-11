@@ -14,15 +14,17 @@ export function ServiceCard({
   imageSrc,
 }: ServiceCardProps) {
   return (
-    <article className="row-span-4 grid grid-rows-subgrid gap-0">
-      <h3 className="font-[family-name:var(--font-oswald)] text-3xl font-medium italic tracking-wide text-[#3BA5B5] md:text-2xl lg:text-3xl">
+    <article className="row-span-4 grid grid-rows-subgrid gap-0 rounded-2xl bg-mist p-6 ring-1 ring-ink/5 dark:bg-pine dark:ring-mist/10">
+      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-sea-deep dark:text-sea">
         {englishTitle}
+      </p>
+      <h3 className="mt-2 text-xl font-bold text-ink dark:text-mist">
+        {japaneseTitle}
       </h3>
-      <h4 className="mt-1 font-bold text-foreground">{japaneseTitle}</h4>
-      <p className="text-foreground/80 mt-1 text-sm leading-relaxed">
+      <p className="mt-2 text-sm leading-relaxed text-ink/70 dark:text-mist/70">
         {description}
       </p>
-      <div className="mx-auto mt-2 aspect-[4/3] w-[70%] overflow-hidden rounded-full bg-[#6BB8C3]">
+      <div className="mx-auto mt-5 aspect-[4/3] w-[72%] overflow-hidden rounded-full bg-white dark:bg-ink">
         {imageSrc ? (
           <div className="relative h-full w-full">
             <Image
@@ -34,7 +36,7 @@ export function ServiceCard({
           </div>
         ) : (
           <div className="flex h-full items-center justify-center">
-            <span className="text-xl italic text-white/80">image</span>
+            <span className="text-xl italic text-ink/30">image</span>
           </div>
         )}
       </div>

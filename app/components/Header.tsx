@@ -5,6 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
+const navItems = [
+  { label: "ゲーム", href: "/games" },
+  { label: "自社ツール", anchor: "#works" },
+  { label: "サービス", anchor: "#services" },
+  { label: "会社概要", anchor: "#about" },
+  { label: "お問い合わせ", anchor: "#contact" },
+] as const;
+
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -26,9 +34,12 @@ export const Header = () => {
     element?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const linkClass =
+    "font-medium text-ink/70 transition-colors hover:text-sea-deep dark:text-mist/70 dark:hover:text-sea";
+
   return (
-    <header className="nav fixed left-0 right-0 top-0 z-50 rounded-full bg-white/60 py-2 backdrop-blur-md dark:bg-gray-900/80">
-      <div className="mx-auto flex items-center justify-between px-3 py-3">
+    <header className="nav fixed left-0 right-0 top-0 z-50 rounded-full bg-white/75 py-1 shadow-sm ring-1 ring-ink/10 backdrop-blur-md dark:bg-ink/80 dark:ring-mist/10">
+      <div className="mx-auto flex items-center justify-between px-4 py-3">
         <Link href="/" className="block w-[100px] md:w-[130px]">
           <div className="dark:hidden">
             <Image
@@ -51,7 +62,7 @@ export const Header = () => {
         {/* ハンバーガーメニューボタン（モバイル用） */}
         <button
           type="button"
-          className="text-gray-600 hover:text-gray-900 lg:hidden dark:text-gray-300 dark:hover:text-white"
+          className="text-ink/70 hover:text-ink lg:hidden dark:text-mist/70 dark:hover:text-mist"
           onClick={toggleMenu}
           aria-label="メニューを開閉"
           aria-expanded={isMenuOpen}
@@ -78,94 +89,52 @@ export const Header = () => {
 
         {/* デスクトップ用ナビゲーション */}
         <nav className="hidden lg:block">
-          <ul className="flex space-x-8 text-[15px] font-semibold">
-            <li>
-              <button
-                type="button"
-                onClick={() => handleNavClick("#about")}
-                className="hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-              >
-                会社概要
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => handleNavClick("#services")}
-                className="hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-              >
-                サービス
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => handleNavClick("#products")}
-                className="hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-              >
-                自社サービス
-              </button>
-            </li>
-            <li>
-              <Link
-                href="/games"
-                className="hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-              >
-                ゲーム事業
-              </Link>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => handleNavClick("#contact")}
-                className="hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-              >
-                お問い合わせ
-              </button>
-            </li>
+          <ul className="flex items-center space-x-8 text-[15px]">
+            {navItems.map((item) => (
+              <li key={item.label}>
+                {"href" in item ? (
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick(item.anchor)}
+                    className={linkClass}
+                  >
+                    {item.label}
+                  </button>
+                )}
+              </li>
+            ))}
           </ul>
         </nav>
 
         {/* モバイル用ナビゲーション */}
         {isMenuOpen && (
-          <nav className="absolute left-0 right-0 top-full bg-white/95 py-4 shadow-lg backdrop-blur-md lg:hidden dark:bg-gray-900/95">
-            <ul className="flex flex-col space-y-4 px-6">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick("#about")}
-                  className="block w-full py-2 text-left hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-                >
-                  会社概要
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick("#services")}
-                  className="block w-full py-2 text-left hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-                >
-                  サービス
-                </button>
-              </li>
-              <li>
-                <Link
-                  href="/games"
-                  className="block w-full py-2 text-left hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  ゲーム事業
-                </Link>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick("#contact")}
-                  className="block w-full py-2 text-left hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-                >
-                  お問い合わせ
-                </button>
-              </li>
+          <nav className="absolute left-0 right-0 top-full mt-2 rounded-3xl bg-white/95 py-4 shadow-lg ring-1 ring-ink/10 backdrop-blur-md lg:hidden dark:bg-ink/95 dark:ring-mist/10">
+            <ul className="flex flex-col space-y-2 px-6">
+              {navItems.map((item) => (
+                <li key={item.label}>
+                  {"href" in item ? (
+                    <Link
+                      href={item.href}
+                      className={`block w-full py-2 text-left ${linkClass}`}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick(item.anchor)}
+                      className={`block w-full py-2 text-left ${linkClass}`}
+                    >
+                      {item.label}
+                    </button>
+                  )}
+                </li>
+              ))}
             </ul>
           </nav>
         )}

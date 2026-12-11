@@ -22,29 +22,29 @@ const GameCard = ({
   officialSiteUrl,
 }: GameCardProps) => {
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8 border-t border-ink/10 py-14 first:border-t-0 first:pt-0 dark:border-mist/10">
       <div>
-        <h3 className="mb-1 text-2xl font-bold text-black dark:text-white">
+        <h3 className="mb-2 text-2xl font-black text-ink md:text-3xl dark:text-mist">
           {title}
         </h3>
-        <div className="h-[0.2rem] w-[95%] bg-primary dark:bg-primary-dark" />
+        <div className="h-1 w-16 rounded-full bg-gradient-to-r from-leaf to-sea" />
       </div>
-      <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+      <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
         {/* Game Image */}
         <div className="w-full flex-shrink-0 md:w-1/2">
           <div
-            className={`flex h-auto max-w-[400px] items-center justify-center ${
+            className={`flex h-auto max-w-[420px] items-center justify-center overflow-hidden rounded-xl shadow-sm ring-1 ring-ink/5 dark:ring-mist/10 ${
               imageAspect === "16/9" ? "aspect-[16/9]" : "aspect-[4/3]"
             }`}
           >
             {imageUrl ? (
               <Image
                 src={imageUrl}
-                alt={title}
+                alt={`${title} キービジュアル`}
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="text-sm text-gray-400 dark:text-gray-300">
+              <div className="text-sm text-ink/40 dark:text-mist/40">
                 画像準備中
               </div>
             )}
@@ -53,9 +53,9 @@ const GameCard = ({
 
         {/* Game Info */}
         <div className="w-full md:w-1/2">
-          <h3 className="mb-2 text-2xl text-black dark:text-white">
+          <p className="mb-4 text-lg font-bold text-ink md:text-xl dark:text-mist">
             {tagline}
-          </h3>
+          </p>
 
           {/* Specs Table */}
           <div className="mb-6">
@@ -64,14 +64,12 @@ const GameCard = ({
                 {Object.entries(specs).map(([key, value]) => (
                   <tr
                     key={key}
-                    className="border-b border-gray-200 dark:border-gray-600"
+                    className="border-b border-ink/10 dark:border-mist/10"
                   >
-                    <td className="w-24 py-2 text-gray-600 dark:text-gray-300">
+                    <td className="w-28 py-2 align-top text-ink/50 dark:text-mist/50">
                       {key}
                     </td>
-                    <td className="py-2 text-black dark:text-gray-100">
-                      {value}
-                    </td>
+                    <td className="py-2 text-ink dark:text-mist">{value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -79,15 +77,15 @@ const GameCard = ({
           </div>
 
           {officialSiteUrl && (
-            <div className="border-t border-gray-200 pt-3 dark:border-gray-600">
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">
+            <div>
+              <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/40 dark:text-mist/40">
                 Official Site
               </p>
               <a
                 href={officialSiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 font-mono text-sm font-bold text-primary-dark underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark sm:text-base dark:text-primary dark:focus-visible:outline-primary"
+                className="group inline-flex items-center gap-1.5 font-mono text-sm font-bold text-sea-deep underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current sm:text-base dark:text-sea"
               >
                 {officialSiteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                 <svg
@@ -95,6 +93,7 @@ const GameCard = ({
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  aria-hidden="true"
                 >
                   <path
                     strokeLinecap="round"
@@ -114,49 +113,43 @@ const GameCard = ({
 
 const GamesPage = () => {
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900">
-      {/* Main Content */}
-      <div className="pb-16 pt-24">
-        <PageTitleSection title="ゲーム事業" />
-        <div>
-          <h1 className="px-4 text-center text-lg font-bold text-black md:px-8 md:text-xl dark:text-white">
-            Instansysでは挑戦事業として、2026年リリース開始を目指し、ゲーム開発を精力的に進めています。
-          </h1>
-        </div>
+    <div className="min-h-screen bg-white dark:bg-ink">
+      <div className="pb-20 pt-24">
+        <PageTitleSection title="ゲーム事業" eyebrow="Games" />
+        <p className="mx-auto max-w-2xl px-4 text-center leading-loose text-ink/70 md:px-8 dark:text-mist/70">
+          Instansysでは挑戦事業として、2026年リリース開始を目指し、ゲーム開発を精力的に進めています。
+        </p>
         <div className="mx-auto mt-16 max-w-4xl px-4 md:px-8">
-          {/* Game Cards */}
-          <div className="space-y-0">
-            <GameCard
-              title="聖痕のアルテミスト"
-              tagline="攻撃力9999の主人公が、スライムに負けます"
-              imageUrl={UltemistKeyvisual}
-              imageAspect="16/9"
-              officialSiteUrl="https://ultemist.jp"
-              specs={{
-                プラットフォーム: "iOS / Android",
-                ジャンル: "ローグライトタワーディフェンスRPG／ハクスラ",
-                "企画・開発": "合同会社Instansys",
-                発売: "2026年冬予定",
-                価格: "基本プレイ無料",
-              }}
-            />
+          <GameCard
+            title="聖痕のアルテミスト"
+            tagline="攻撃力9999の主人公が、スライムに負けます"
+            imageUrl={UltemistKeyvisual}
+            imageAspect="16/9"
+            officialSiteUrl="https://ultemist.jp"
+            specs={{
+              プラットフォーム: "iOS / Android",
+              ジャンル: "ローグライトタワーディフェンスRPG／ハクスラ",
+              "企画・開発": "合同会社Instansys",
+              発売: "2026年冬予定",
+              価格: "基本プレイ無料",
+            }}
+          />
 
-            <GameCard
-              title="月と踊ろう"
-              tagline="さみしさに寄り添う群像劇ビジュアルノベル"
-              imageUrl={MoonWalkersKeyvisual}
-              officialSiteUrl="https://dance-with-the-moon.com"
-              specs={{
-                プラットフォーム: "iOS / Android / Steam(Windows)",
-                ジャンル: "ビジュアルノベル",
-                "企画・シナリオ・ディレクション": "遊木さく",
-                開発: "ハミングウェイ（モバイル版は合同会社Instansysと共同開発）",
-                販売: "合同会社Instansys",
-                発売: "2027年予定",
-                価格: "未定",
-              }}
-            />
-          </div>
+          <GameCard
+            title="月と踊ろう"
+            tagline="さみしさに寄り添う群像劇ビジュアルノベル"
+            imageUrl={MoonWalkersKeyvisual}
+            officialSiteUrl="https://dance-with-the-moon.com"
+            specs={{
+              プラットフォーム: "iOS / Android / Steam(Windows)",
+              ジャンル: "ビジュアルノベル",
+              "企画・シナリオ・ディレクション": "遊木さく",
+              開発: "ハミングウェイ（モバイル版は合同会社Instansysと共同開発）",
+              販売: "合同会社Instansys",
+              発売: "2027年予定",
+              価格: "未定",
+            }}
+          />
         </div>
       </div>
     </div>
