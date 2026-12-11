@@ -1,5 +1,4 @@
 import LunaEditorImage from "@/public/luna-editor.png";
-import MoonWalkersKeyvisual from "@/public/moonwalkers-keyvisual.jpg";
 import UltemistKeyvisual from "@/public/ultemist-keyvisual.jpg";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,17 +15,9 @@ const games = [
     title: "聖痕のアルテミスト",
     tagline: "攻撃力9999の主人公が、スライムに負けます",
     role: "企画・開発",
-    meta: "ローグライトタワーディフェンスRPG ｜ 2026年冬予定",
+    meta: "ローグライトタワーディフェンスRPG ｜ 2026年12月15日配信予定",
     image: UltemistKeyvisual,
     officialSiteUrl: "https://ultemist.jp",
-  },
-  {
-    title: "月と踊ろう",
-    tagline: "さみしさに寄り添う群像劇ビジュアルノベル",
-    role: "販売・モバイル版共同開発",
-    meta: "ビジュアルノベル ｜ 2027年予定",
-    image: MoonWalkersKeyvisual,
-    officialSiteUrl: "https://dance-with-the-moon.com",
   },
 ];
 
@@ -120,9 +111,9 @@ export default function Home() {
             {games.map((game) => (
               <article
                 key={game.title}
-                className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-ink/5 transition-shadow hover:shadow-lg dark:bg-pine dark:ring-mist/10"
+                className="group grid grid-cols-1 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-ink/5 transition-shadow hover:shadow-lg md:col-span-2 md:grid-cols-2 dark:bg-pine dark:ring-mist/10"
               >
-                <div className="relative aspect-video overflow-hidden">
+                <div className="relative aspect-video overflow-hidden md:aspect-auto md:min-h-full">
                   <Image
                     src={game.image}
                     alt={`${game.title} キービジュアル`}
