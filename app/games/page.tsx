@@ -1,4 +1,4 @@
-import UltemistKeyvisual from "@/public/ultemist-keyvisual.jpg";
+import UltemistBanner from "@/public/ultemist-banner.png";
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import PageTitleSection from "../components/PageTitleSection";
@@ -7,7 +7,7 @@ interface GameCardProps {
   title: string;
   tagline: string;
   imageUrl?: StaticImageData;
-  imageAspect?: "4/3" | "16/9";
+  imageAspect?: "4/3" | "16/9" | "3/1";
   specs: Record<string, string>;
   officialSiteUrl?: string;
 }
@@ -20,6 +20,8 @@ const GameCard = ({
   specs,
   officialSiteUrl,
 }: GameCardProps) => {
+  // 横長のバナーは横いっぱいに出し、情報はその下に並べる
+  const isWide = imageAspect === "3/1";
   return (
     <div className="flex flex-col gap-8 border-t border-ink/10 py-14 first:border-t-0 first:pt-0 dark:border-mist/10">
       <div>
@@ -28,18 +30,25 @@ const GameCard = ({
         </h3>
         <div className="h-1 w-16 rounded-full bg-gradient-to-r from-leaf to-sea" />
       </div>
-      <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
+      <div
+        className={`flex flex-col gap-6 ${isWide ? "" : "md:flex-row md:items-center md:gap-10"}`}
+      >
         {/* Game Image */}
-        <div className="w-full flex-shrink-0 md:w-1/2">
+        <div className={`w-full flex-shrink-0 ${isWide ? "" : "md:w-1/2"}`}>
           <div
-            className={`flex h-auto max-w-[420px] items-center justify-center overflow-hidden rounded-xl shadow-sm ring-1 ring-ink/5 dark:ring-mist/10 ${
-              imageAspect === "16/9" ? "aspect-[16/9]" : "aspect-[4/3]"
+            className={`flex h-auto items-center justify-center overflow-hidden rounded-xl shadow-sm ring-1 ring-ink/5 dark:ring-mist/10 ${
+              isWide
+                ? "aspect-[3/1]"
+                : imageAspect === "16/9"
+                  ? "aspect-[16/9] max-w-[420px]"
+                  : "aspect-[4/3] max-w-[420px]"
             }`}
           >
             {imageUrl ? (
               <Image
                 src={imageUrl}
                 alt={`${title} キービジュアル`}
+                unoptimized={isWide}
                 className="h-full w-full object-cover"
               />
             ) : (
@@ -51,7 +60,7 @@ const GameCard = ({
         </div>
 
         {/* Game Info */}
-        <div className="w-full md:w-1/2">
+        <div className={`w-full ${isWide ? "" : "md:w-1/2"}`}>
           <p className="mb-4 text-lg font-bold text-ink md:text-xl dark:text-mist">
             {tagline}
           </p>
@@ -122,8 +131,8 @@ const GamesPage = () => {
           <GameCard
             title="聖痕のアルテミスト"
             tagline="属性を重ねて、戦場をひっくり返す。"
-            imageUrl={UltemistKeyvisual}
-            imageAspect="16/9"
+            imageUrl={UltemistBanner}
+            imageAspect="3/1"
             officialSiteUrl="https://ultemist.jp"
             specs={{
               プラットフォーム: "iOS / Android",

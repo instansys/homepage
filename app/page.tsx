@@ -1,5 +1,5 @@
 import LunaEditorImage from "@/public/luna-editor.png";
-import UltemistKeyvisual from "@/public/ultemist-keyvisual.jpg";
+import UltemistBanner from "@/public/ultemist-banner.png";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "./components/SectionHeading";
@@ -16,7 +16,7 @@ const games = [
     tagline: "属性を重ねて、戦場をひっくり返す。",
     role: "企画・開発",
     meta: "カジュアルタワーディフェンスRPG ｜ 2026年12月15日配信予定",
-    image: UltemistKeyvisual,
+    image: UltemistBanner,
     officialSiteUrl: "https://ultemist.jp",
   },
 ];
@@ -111,15 +111,15 @@ export default function Home() {
             {games.map((game) => (
               <article
                 key={game.title}
-                className="group grid grid-cols-1 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-ink/5 transition-shadow hover:shadow-lg md:col-span-2 md:grid-cols-2 dark:bg-pine dark:ring-mist/10"
+                className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-ink/5 transition-shadow hover:shadow-lg md:col-span-2 dark:bg-pine dark:ring-mist/10"
               >
-                <div className="relative aspect-video overflow-hidden md:aspect-auto md:min-h-full">
+                <div className="relative aspect-[3/1] overflow-hidden">
                   <Image
                     src={game.image}
                     alt={`${game.title} キービジュアル`}
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    unoptimized
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
                 <div className="p-6 md:p-8">
