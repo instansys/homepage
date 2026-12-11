@@ -15,7 +15,7 @@ const games = [
     title: "聖痕のアルテミスト",
     tagline: "属性を重ねて、戦場をひっくり返す。",
     role: "企画・開発",
-    meta: "ローグライトタワーディフェンスRPG ｜ 2026年12月15日配信予定",
+    meta: "カジュアルタワーディフェンスRPG ｜ 2026年12月15日配信予定",
     image: UltemistKeyvisual,
     officialSiteUrl: "https://ultemist.jp",
   },

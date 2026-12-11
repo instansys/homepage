@@ -127,7 +127,7 @@ const GamesPage = () => {
             officialSiteUrl="https://ultemist.jp"
             specs={{
               プラットフォーム: "iOS / Android",
-              ジャンル: "ローグライトタワーディフェンスRPG／ハクスラ",
+              ジャンル: "カジュアルタワーディフェンスRPG",
               "企画・開発": "合同会社Instansys",
               発売: "2026年12月15日配信予定",
               価格: "基本プレイ無料",
