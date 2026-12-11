@@ -121,7 +121,7 @@ const GamesPage = () => {
         <div className="mx-auto mt-16 max-w-4xl px-4 md:px-8">
           <GameCard
             title="聖痕のアルテミスト"
-            tagline="攻撃力9999の主人公が、スライムに負けます"
+            tagline="属性を重ねて、戦場をひっくり返す。"
             imageUrl={UltemistKeyvisual}
             imageAspect="16/9"
             officialSiteUrl="https://ultemist.jp"

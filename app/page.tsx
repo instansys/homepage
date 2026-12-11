@@ -13,7 +13,7 @@ const secondaryButton = `${buttonBase} border border-ink/15 text-ink hover:borde
 const games = [
   {
     title: "聖痕のアルテミスト",
-    tagline: "攻撃力9999の主人公が、スライムに負けます",
+    tagline: "属性を重ねて、戦場をひっくり返す。",
     role: "企画・開発",
     meta: "ローグライトタワーディフェンスRPG ｜ 2026年12月15日配信予定",
     image: UltemistKeyvisual,
