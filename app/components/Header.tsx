@@ -5,6 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
+const navItems = [
+  { label: "ゲーム", href: "/games" },
+  { label: "自社ツール", anchor: "#works" },
+  { label: "サービス", anchor: "#services" },
+  { label: "会社概要", anchor: "#about" },
+  { label: "お問い合わせ", anchor: "#contact" },
+] as const;
+
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -14,40 +22,53 @@ export const Header = () => {
 
   const handleNavClick = (sectionId: string) => {
     setIsMenuOpen(false);
-    
+
     // 現在のパスがホームページでない場合は、ホームページに遷移してからスクロール
-    if (window.location.pathname !== '/') {
+    if (window.location.pathname !== "/") {
       window.location.href = `/${sectionId}`;
       return;
     }
-    
+
     // ホームページにいる場合は通常のスクロール
     const element = document.querySelector(sectionId);
     element?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const linkClass =
+    "font-medium text-ink/70 transition-colors hover:text-sea-deep dark:text-mist/70 dark:hover:text-sea";
+
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 py-2">
-      <div className="container mx-auto px-6 py-6 flex justify-between items-center">
-        <Link href="/">
+    <header className="nav fixed left-0 right-0 top-0 z-50 rounded-full bg-white/75 py-1 shadow-sm ring-1 ring-ink/10 backdrop-blur-md dark:bg-ink/80 dark:ring-mist/10">
+      <div className="mx-auto flex items-center justify-between px-4 py-3">
+        <Link href="/" className="block w-[100px] md:w-[130px]">
           <div className="dark:hidden">
-            <Image src={LightLogo} alt="Instansys" height={50} />
+            <Image
+              src={LightLogo}
+              alt="Instansys"
+              height={50}
+              className="h-auto w-full"
+            />
           </div>
           <div className="hidden dark:block">
-            <Image src={DarkLogo} alt="Instansys" height={50} />
+            <Image
+              src={DarkLogo}
+              alt="Instansys"
+              height={50}
+              className="h-auto w-full"
+            />
           </div>
         </Link>
 
         {/* ハンバーガーメニューボタン（モバイル用） */}
         <button
           type="button"
-          className="lg:hidden text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+          className="text-ink/70 hover:text-ink lg:hidden dark:text-mist/70 dark:hover:text-mist"
           onClick={toggleMenu}
           aria-label="メニューを開閉"
           aria-expanded={isMenuOpen}
         >
           <svg
-            className="w-6 h-6"
+            className="h-6 w-6"
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -68,94 +89,52 @@ export const Header = () => {
 
         {/* デスクトップ用ナビゲーション */}
         <nav className="hidden lg:block">
-          <ul className="flex space-x-8 text-lg">
-            <li>
-              <button
-                type="button"
-                onClick={() => handleNavClick("#about")}
-                className="hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-              >
-                会社概要
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => handleNavClick("#services")}
-                className="hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-              >
-                サービス
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => handleNavClick("#products")}
-                className="hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-              >
-                自社サービス
-              </button>
-            </li>
-            <li>
-              <Link
-                href="/games"
-                className="hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-              >
-                ゲーム事業
-              </Link>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => handleNavClick("#contact")}
-                className="hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-              >
-                お問い合わせ
-              </button>
-            </li>
+          <ul className="flex items-center space-x-8 text-[15px]">
+            {navItems.map((item) => (
+              <li key={item.label}>
+                {"href" in item ? (
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick(item.anchor)}
+                    className={linkClass}
+                  >
+                    {item.label}
+                  </button>
+                )}
+              </li>
+            ))}
           </ul>
         </nav>
 
         {/* モバイル用ナビゲーション */}
         {isMenuOpen && (
-          <nav className="lg:hidden absolute top-full left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md py-4 shadow-lg">
-            <ul className="flex flex-col space-y-4 px-6">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick("#about")}
-                  className="w-full text-left block py-2 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-                >
-                  会社概要
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick("#services")}
-                  className="w-full text-left block py-2 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-                >
-                  サービス
-                </button>
-              </li>
-              <li>
-                <Link
-                  href="/games"
-                  className="w-full text-left block py-2 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  ゲーム事業
-                </Link>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick("#contact")}
-                  className="w-full text-left block py-2 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
-                >
-                  お問い合わせ
-                </button>
-              </li>
+          <nav className="absolute left-0 right-0 top-full mt-2 rounded-3xl bg-white/95 py-4 shadow-lg ring-1 ring-ink/10 backdrop-blur-md lg:hidden dark:bg-ink/95 dark:ring-mist/10">
+            <ul className="flex flex-col space-y-2 px-6">
+              {navItems.map((item) => (
+                <li key={item.label}>
+                  {"href" in item ? (
+                    <Link
+                      href={item.href}
+                      className={`block w-full py-2 text-left ${linkClass}`}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick(item.anchor)}
+                      className={`block w-full py-2 text-left ${linkClass}`}
+                    >
+                      {item.label}
+                    </button>
+                  )}
+                </li>
+              ))}
             </ul>
           </nav>
         )}

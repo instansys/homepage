@@ -4,13 +4,13 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #17231f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #17231f;
+    --foreground: #f2f7f5;
   }
 }
 
@@ -21,15 +21,93 @@ html {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    var(--font-zen-kaku), var(--font-geist-sans), system-ui, sans-serif;
 }
 
 a {
   transition: all 0.2s ease-in-out;
 }
 
+:focus-visible {
+  outline: 2px solid #1abc9c;
+  outline-offset: 3px;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1rem;
+}
+
+.nav {
+  max-width: 1200px;
+  margin: 10px auto 0 auto;
+  padding: 0 1rem;
+}
+
+/* --- 「具現化」タイポグラフィ（輪郭線 → 塗りが満ちる） ------------------ */
+
+.outline-text {
+  -webkit-text-stroke: 2px rgba(26, 188, 156, 0.9);
+  color: transparent;
+}
+
+.fill-text {
+  background: linear-gradient(120deg, #2ecc71, #1abc9c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  animation: materialize 0.8s ease-out 1s forwards;
+}
+
+@keyframes materialize {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ページ読み込み時のせり上がり（ヒーローで使用） */
+.rise {
+  opacity: 0;
+  animation: rise 0.9s ease-out forwards;
+}
+
+.rise-1 {
+  animation-delay: 0.1s;
+}
+.rise-2 {
+  animation-delay: 0.25s;
+}
+.rise-3 {
+  animation-delay: 0.4s;
+}
+.rise-4 {
+  animation-delay: 0.55s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .fill-text {
+    animation: none;
+  }
+  .rise,
+  .fill-text {
+    opacity: 1;
+  }
 }

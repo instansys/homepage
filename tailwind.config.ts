@@ -11,8 +11,21 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        primary: "#2ecc71",
-        "primary-dark": "#27ae60",
+        ink: "#17231F", // 緑がかった墨色（テキスト・ダーク面）
+        pine: "#22302B", // ダークモードのカード面
+        mist: "#F2F7F5", // 淡い緑がかったセクション背景
+        leaf: "#2ECC71", // ロゴグラデーションの始点
+        sea: "#1ABC9C", // ロゴグラデーションの終点
+        "sea-deep": "#0C7A63", // 白背景で可読なアクセントテキスト
+      },
+      fontFamily: {
+        sans: [
+          "var(--font-zen-kaku)",
+          "var(--font-geist-sans)",
+          "system-ui",
+          "sans-serif",
+        ],
+        mono: ["var(--font-geist-mono)", "monospace"],
       },
     },
   },

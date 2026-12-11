@@ -2,14 +2,17 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-8 dark:bg-black">
+    <footer className="bg-ink py-10 text-mist/60">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col items-center justify-center space-y-4">
-          <div className="flex space-x-4 text-xs md:text-sm">
-            <Link href="/privacy-policy" className="hover:text-gray-300">
+        <div className="flex flex-col items-center justify-center space-y-5">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-sea">
+            System × Instantly × Instantiate
+          </p>
+          <div className="flex space-x-6 text-xs md:text-sm">
+            <Link href="/privacy-policy" className="hover:text-mist">
               プライバシーポリシー
             </Link>
-            <Link href="/tokushoho" className="hover:text-gray-300">
+            <Link href="/tokushoho" className="hover:text-mist">
               特定商取引法に基づく表記
             </Link>
           </div>

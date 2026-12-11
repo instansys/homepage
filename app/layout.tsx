@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Zen_Kaku_Gothic_New } from "next/font/google";
 import "./globals.css";
 import { Header } from "./components/Header";
 import Footer from "./components/Footer";
@@ -14,11 +15,16 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
   weight: "100 900",
 });
+const zenKakuGothic = Zen_Kaku_Gothic_New({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "900"],
+  variable: "--font-zen-kaku",
+});
 
 export const metadata: Metadata = {
   title: "合同会社Instansys",
   description:
-    "合同会社Instansysは、「すべての人が瞬時にアイデアを具現化できる未来へ」をミッションとして掲げ、システム開発を担当する傍ら、AIの応用を研究しています",
+    "合同会社Instansysは、「アイデアを、瞬時に、かたちに。」を掲げ、ゲームの企画・開発と、AIを活用したシステム開発を行う開発スタジオです。",
 };
 
 export default function RootLayout({
@@ -27,9 +33,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ja">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${zenKakuGothic.variable} antialiased`}
       >
         <Header />
         {children}
